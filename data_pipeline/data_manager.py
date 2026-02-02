@@ -4,12 +4,14 @@ from loguru import logger
 from .config import Config
 from .db_manager import DBManager
 from .providers.birdeye import BirdeyeProvider
+from .providers.geckoterminal import GeckoTerminalProvider
 from .providers.dexscreener import DexScreenerProvider
 
 class DataManager:
     def __init__(self):
         self.db = DBManager()
-        self.birdeye = BirdeyeProvider()
+        self.birdeye = BirdeyeProvider() # Keep for backup if needed
+        self.gecko = GeckoTerminalProvider()
         self.dexscreener = DexScreenerProvider()
         
     async def initialize(self):
@@ -20,9 +22,12 @@ class DataManager:
         await self.db.close()
 
     async def pipeline_sync_daily(self):
-        logger.info("Step 1: Discovering trending tokens...")
-        limit = 500 if Config.BIRDEYE_IS_PAID else 100
-        candidates = await self.birdeye.get_trending_tokens(limit=limit)
+        logger.info("Step 1: Discovering trending tokens via GeckoTerminal...")
+        limit = 100
+        if Config.USE_GECKOTERMINAL:
+            candidates = await self.gecko.get_trending_tokens(limit=limit)
+        else:
+            candidates = await self.birdeye.get_trending_tokens(limit=limit)
         
         logger.info(f"Raw candidates found: {len(candidates)}")
 
@@ -51,7 +56,10 @@ class DataManager:
         async with aiohttp.ClientSession(headers=self.birdeye.headers) as session:
             tasks = []
             for t in selected_tokens:
-                tasks.append(self.birdeye.get_token_history(session, t['address']))
+                if Config.USE_GECKOTERMINAL:
+                    tasks.append(self.gecko.get_token_history(session, t['address']))
+                else:
+                    tasks.append(self.birdeye.get_token_history(session, t['address']))
             
             batch_size = 20
             total_candles = 0

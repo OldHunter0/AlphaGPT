@@ -4,9 +4,6 @@ from .data_manager import DataManager
 from .config import Config
 
 async def main():
-    if not Config.BIRDEYE_API_KEY:
-        logger.error("BIRDEYE_API_KEY is missing in .env")
-        return
 
     manager = DataManager()
     

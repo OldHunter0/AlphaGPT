@@ -20,6 +20,9 @@ pandas>=2.0.0         # Data manipulation and analysis
 sqlalchemy>=2.0.0     # Database ORM (PostgreSQL)
 asyncpg>=0.28.0       # Async PostgreSQL driver
 
+# A-share Data
+akshare
+
 # Async HTTP & Network
 aiohttp>=3.9.0        # Async HTTP client (for Birdeye/Jupiter APIs)
 

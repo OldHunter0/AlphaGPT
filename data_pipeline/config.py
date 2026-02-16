@@ -30,8 +30,8 @@ class Config:
     # ===== A-Share Configuration =====
     ASHARE_INDEX_CODE = os.getenv("ASHARE_INDEX_CODE", "000300")  # CSI 300
     ASHARE_START_DATE = os.getenv("ASHARE_START_DATE", "20240101")
-    ASHARE_END_DATE = os.getenv("ASHARE_END_DATE", "20260203")
-    ASHARE_BACKTEST_START = os.getenv("ASHARE_BACKTEST_START", "20250101")
+    ASHARE_END_DATE = os.getenv("ASHARE_END_DATE", "20260213")
+    ASHARE_BACKTEST_START = os.getenv("ASHARE_BACKTEST_START", "20250213")
     
     # A-Share Fee Structure
     ASHARE_COMMISSION_RATE = 0.0000854  # 万0.854
